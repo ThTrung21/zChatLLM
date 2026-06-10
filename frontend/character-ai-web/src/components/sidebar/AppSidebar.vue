@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MessageCircleMore } from "@lucide/vue";
+import { Coffee } from "@lucide/vue";
 
 import CharacterSection from "@/components/sidebar/CharacterSection.vue";
 import SettingsButton from "@/components/sidebar/SettingsButton.vue";
@@ -17,7 +17,7 @@ import { characters } from "@/data/characters";
 				<span
 					class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"
 				>
-					<MessageCircleMore class="size-5" />
+					<Coffee class="size-5" />
 				</span>
 				<span>ChatLLM</span>
 			</RouterLink>

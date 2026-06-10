@@ -1,17 +1,36 @@
 <script setup lang="ts">
-import { MessageCircleMore } from "@lucide/vue"
+import { Coffee } from "@lucide/vue";
+
+import MobileCharacterCard from "@/components/character/MobileCharacterCard.vue";
+import { characters } from "@/data/characters";
 </script>
 
 <template>
-  <section class="flex min-h-screen items-center justify-center px-8 py-16">
-    <div class="text-center">
-      <span class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-foreground">
-        <MessageCircleMore class="size-7" />
-      </span>
-      <h1 class="mt-6 text-3xl font-semibold tracking-tight">Welcome to ChatLLM</h1>
-      <p class="mt-3 text-base text-muted-foreground">
-        Choose a character to start chatting.
-      </p>
-    </div>
-  </section>
+	<section
+		class="flex min-h-screen items-center justify-center px-5 py-12 sm:px-8"
+	>
+		<div class="w-full max-w-xl">
+			<div class="text-center">
+				<span
+					class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-foreground"
+				>
+					<Coffee class="size-7" />
+				</span>
+				<h1 class="mt-6 text-3xl font-semibold tracking-tight">
+					Welcome to ChatLLM
+				</h1>
+				<p class="mt-3 text-base text-muted-foreground">
+					Choose a character to start chatting.
+				</p>
+			</div>
+
+			<div class="mt-10 grid gap-3 lg:hidden">
+				<MobileCharacterCard
+					v-for="character in characters"
+					:key="character.id"
+					:character="character"
+				/>
+			</div>
+		</div>
+	</section>
 </template>
