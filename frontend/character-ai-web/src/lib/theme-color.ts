@@ -24,6 +24,14 @@ export const themeColors = [
 		foreground: "oklch(0.985 0 0)",
 	},
 	{
+		id: "teal",
+		label: "Teal",
+		preview: "oklch(0.543 0.093 194)",
+		light: "oklch(0.60 0.093 194)",
+		dark: "oklch(0.543 0.093 194)",
+		foreground: "oklch(0.985 0 0)",
+	},
+	{
 		id: "emerald",
 		label: "Emerald",
 		preview: "oklch(0.62 0.12 163)",

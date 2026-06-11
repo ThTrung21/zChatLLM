@@ -31,7 +31,7 @@ const fontSize = ref(16);
 			</p>
 		</header>
 
-		<div class="mt-8 overflow-hidden rounded-xl border bg-card">
+		<div class="mt-8 overflow-hidden rounded-xl border bg-card p-4">
 			<section class="grid gap-6 p-5 sm:grid-cols-[1fr_1.35fr] sm:p-6">
 				<div class="flex gap-3">
 					<Palette
@@ -81,13 +81,20 @@ const fontSize = ref(16);
 						>
 							Preview
 						</p>
-						<div class="mt-3 flex">
+						<div class="mt-3 flex flex-col gap-4">
 							<div
 								style="font-size: var(--chat-font-size)"
-								class="max-w-sm rounded-2xl rounded-bl-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground"
+								class="max-w-sm self-start rounded-2xl rounded-bl-sm bg-(--bot-reply) px-4 py-2.5 text-sm text-primary-foreground"
 							>
-								This is how an AI reply can use your selected
-								theme color.
+								Hello, this is a preview of how the model reply
+								looks like.
+							</div>
+							<div
+								style="font-size: var(--chat-font-size)"
+								class="max-w-sm self-end rounded-2xl rounded-br-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground"
+							>
+								Hello, this will be how your reply look like
+								inside a chat.
 							</div>
 						</div>
 					</div>

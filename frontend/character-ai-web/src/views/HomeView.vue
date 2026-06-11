@@ -12,7 +12,7 @@ import { characters } from "@/data/characters";
 		<div class="w-full max-w-xl">
 			<div class="text-center">
 				<span
-					class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-muted text-foreground"
+					class="mx-auto flex size-14 items-center justify-center rounded-2xl bg-primary text-white"
 				>
 					<Coffee class="size-7" />
 				</span>
