@@ -4,7 +4,7 @@ import AppSidebar from "@/components/sidebar/AppSidebar.vue";
 
 <template>
 	<div class="flex min-h-screen bg-background text-foreground">
-		<AppSidebar class="hidden lg:flex" />
+		<AppSidebar class="hidden md:flex" />
 
 		<main class="min-w-0 flex-1">
 			<RouterView />

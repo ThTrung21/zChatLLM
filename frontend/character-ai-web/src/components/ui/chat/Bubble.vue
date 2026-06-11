@@ -2,10 +2,7 @@
 import type { HTMLAttributes } from "vue";
 import { Primitive, type PrimitiveProps } from "reka-ui";
 
-import {
-	buttonVariants,
-	type ButtonVariants,
-} from "@/components/ui/button";
+import { buttonVariants, type ButtonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface Props extends PrimitiveProps {

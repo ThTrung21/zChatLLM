@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Check, Database, MessageSquareText, Palette } from "@lucide/vue";
 import { ref } from "vue";
-
+// import { Slider } from "@/components/npx shadcn-vue@latest init/slider";
 import {
 	getSavedThemeColor,
 	saveThemeColor,
@@ -15,10 +15,15 @@ function selectThemeColor(colorId: ThemeColorId) {
 	selectedColor.value = colorId;
 	saveThemeColor(colorId);
 }
+
+import FontSizeSlider from "@/components/ui/slider/FontSizeSlider.vue";
+import { saveChatFontSize } from "@/lib/chat-font";
+
+const fontSize = ref(16);
 </script>
 
 <template>
-	<section class="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-12">
+	<section class="mx-auto w-full max-w-5xl px-2 py-10 sm:px-8 sm:py-12">
 		<header>
 			<h1 class="text-2xl font-semibold tracking-tight">Settings</h1>
 			<p class="mt-2 text-sm text-muted-foreground">
@@ -29,17 +34,24 @@ function selectThemeColor(colorId: ThemeColorId) {
 		<div class="mt-8 overflow-hidden rounded-xl border bg-card">
 			<section class="grid gap-6 p-5 sm:grid-cols-[1fr_1.35fr] sm:p-6">
 				<div class="flex gap-3">
-					<Palette class="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+					<Palette
+						class="mt-0.5 size-5 shrink-0 text-muted-foreground"
+					/>
 					<div>
-						<h2 class="font-medium">Theme color</h2>
+						<h2 class="text-lg font-medium">Theme color</h2>
 						<p class="mt-1 text-sm leading-6 text-muted-foreground">
-							Used for AI replies, buttons, focus rings, and other accents.
+							Used for AI replies, buttons, focus rings, and other
+							accents.
 						</p>
 					</div>
 				</div>
 
 				<div>
-					<div class="flex flex-wrap gap-3" role="radiogroup" aria-label="Theme color">
+					<div
+						class="flex flex-wrap gap-3"
+						role="radiogroup"
+						aria-label="Theme color"
+					>
 						<button
 							v-for="color in themeColors"
 							:key="color.id"
@@ -49,8 +61,10 @@ function selectThemeColor(colorId: ThemeColorId) {
 							:aria-label="color.label"
 							:title="color.label"
 							class="relative flex size-9 items-center justify-center rounded-full border-2 border-transparent transition-transform hover:scale-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
-							:class="{ 'border-foreground': selectedColor === color.id }"
-							:style="{ backgroundColor: color.primary }"
+							:class="{
+								'border-foreground': selectedColor === color.id,
+							}"
+							:style="{ backgroundColor: color.preview }"
 							@click="selectThemeColor(color.id)"
 						>
 							<Check
@@ -62,12 +76,18 @@ function selectThemeColor(colorId: ThemeColorId) {
 					</div>
 
 					<div class="mt-5 rounded-lg bg-muted p-4">
-						<p class="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+						<p
+							class="text-xs font-medium uppercase tracking-wide text-muted-foreground"
+						>
 							Preview
 						</p>
 						<div class="mt-3 flex">
-							<div class="max-w-sm rounded-2xl rounded-bl-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground">
-								This is how an AI reply can use your selected theme color.
+							<div
+								style="font-size: var(--chat-font-size)"
+								class="max-w-sm rounded-2xl rounded-bl-sm bg-primary px-4 py-2.5 text-sm text-primary-foreground"
+							>
+								This is how an AI reply can use your selected
+								theme color.
 							</div>
 						</div>
 					</div>
@@ -78,30 +98,48 @@ function selectThemeColor(colorId: ThemeColorId) {
 
 			<section class="grid gap-4 p-5 sm:grid-cols-[1fr_1.35fr] sm:p-6">
 				<div class="flex gap-3">
-					<MessageSquareText class="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+					<MessageSquareText
+						class="mt-0.5 size-5 shrink-0 text-muted-foreground"
+					/>
 					<div>
-						<h2 class="font-medium">Chat display</h2>
+						<h2 class="text-lg font-medium">Chat display</h2>
 						<p class="mt-1 text-sm leading-6 text-muted-foreground">
 							Message spacing, text size, and chat appearance.
 						</p>
 					</div>
 				</div>
-				<p class="text-sm text-muted-foreground">More display options will be added here.</p>
+				<div>
+					<h3 class="font-medium text-base text-secondary-foreground">
+						Font Size
+					</h3>
+					<FontSizeSlider
+						v-model="fontSize"
+						class="py-4"
+						@update:model-value="saveChatFontSize"
+					/>
+					<p class="text-sm text-muted-foreground">
+						More display options will be added here.
+					</p>
+				</div>
 			</section>
 
 			<div class="h-px bg-border" />
 
 			<section class="grid gap-4 p-5 sm:grid-cols-[1fr_1.35fr] sm:p-6">
 				<div class="flex gap-3">
-					<Database class="mt-0.5 size-5 shrink-0 text-muted-foreground" />
+					<Database
+						class="mt-0.5 size-5 shrink-0 text-muted-foreground"
+					/>
 					<div>
-						<h2 class="font-medium">Local data</h2>
+						<h2 class="text-lg font-medium">Local data</h2>
 						<p class="mt-1 text-sm leading-6 text-muted-foreground">
 							Manage locally stored characters and conversations.
 						</p>
 					</div>
 				</div>
-				<p class="text-sm text-muted-foreground">Storage controls will be added here.</p>
+				<p class="text-sm text-muted-foreground">
+					Storage controls will be added here.
+				</p>
 			</section>
 		</div>
 	</section>
