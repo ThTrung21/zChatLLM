@@ -35,6 +35,13 @@ const regenerateAssistantReply = () => {
 	);
 	activeAssistantReply.value = assistantReplies.value.length - 1;
 };
+
+const rollbackAssistantReply = () => {
+	assistantReplies.value = assistantReplies.value.slice(
+		0,
+		activeAssistantReply.value + 1,
+	);
+};
 </script>
 
 <template>
@@ -51,15 +58,34 @@ const regenerateAssistantReply = () => {
 							:avatar="`/characters/${character.id}.svg`"
 							:reply-count="assistantReplies.length"
 							:reply-index="activeAssistantReply"
+							:is-latest-node="
+								activeAssistantReply ===
+								assistantReplies.length - 1
+							"
 							@previous-reply="previousAssistantReply"
 							@next-reply="nextAssistantReply"
 							@regenerate-reply="regenerateAssistantReply"
+							@rollback-reply="rollbackAssistantReply"
 						/>
-
 						<ChatMessage
 							role="user"
 							content="Hi."
 							avatar="/characters/user.svg"
+						/>
+						<ChatMessage
+							role="assistant"
+							:content="assistantReplies[activeAssistantReply]"
+							:avatar="`/characters/${character.id}.svg`"
+							:reply-count="assistantReplies.length"
+							:reply-index="activeAssistantReply"
+							:is-latest-node="
+								activeAssistantReply ===
+								assistantReplies.length - 1
+							"
+							@previous-reply="previousAssistantReply"
+							@next-reply="nextAssistantReply"
+							@regenerate-reply="regenerateAssistantReply"
+							@rollback-reply="rollbackAssistantReply"
 						/>
 					</div>
 				</div>

@@ -6,6 +6,7 @@ import {
 	Ellipsis,
 	Pencil,
 	Trash2,
+	Undo2,
 } from "@lucide/vue";
 import {
 	PopoverContent,
@@ -24,10 +25,12 @@ const props = withDefaults(
 		avatar?: string;
 		replyCount?: number;
 		replyIndex?: number;
+		isLatestNode?: boolean;
 	}>(),
 	{
 		replyCount: 1,
 		replyIndex: 0,
+		isLatestNode: true,
 	},
 );
 const replyLimit = 30;
@@ -35,9 +38,9 @@ const emit = defineEmits<{
 	"previous-reply": [];
 	"next-reply": [];
 	"regenerate-reply": [];
+	"rollback-reply": [];
 }>();
 </script>
-
 <template>
 	<div
 		:class="[
@@ -144,7 +147,7 @@ const emit = defineEmits<{
 								side="right"
 								align="start"
 								:side-offset="2"
-								class="w-48 p-1 bg-secondary-background"
+								class="w-48 p-1 bg-muted"
 							>
 								<button
 									class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
@@ -154,14 +157,23 @@ const emit = defineEmits<{
 									<span>Edit</span>
 								</button>
 
-								<div class="my-1 border-t" />
+								<button
+									v-if="!props.isLatestNode"
+									class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent"
+									@click="emit('rollback-reply')"
+								>
+									<Undo2 class="size-4" />
+									<span>Rollback to here</span>
+								</button>
 
+								<div class="my-1 border-t" />
+								<!-- Remove reply and go back 1 node-->
 								<button
 									class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-destructive hover:bg-destructive/10"
 									@click=""
 								>
 									<Trash2 class="size-4" />
-									<span>Delete</span>
+									<span>Remove from chat</span>
 								</button>
 							</PopoverContent>
 						</PopoverPortal>
