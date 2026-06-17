@@ -23,7 +23,7 @@ const fontSize = ref(16);
 </script>
 
 <template>
-	<section class="mx-auto w-full max-w-5xl px-2 py-10 sm:px-8 sm:py-12">
+	<section class="mx-auto w-full max-w-5xl px-2 py-6 sm:px-8 sm:py-6">
 		<header>
 			<h1 class="text-2xl font-semibold tracking-tight">Settings</h1>
 			<p class="mt-2 text-sm text-muted-foreground">
@@ -144,6 +144,7 @@ const fontSize = ref(16);
 						</p>
 					</div>
 				</div>
+				<!-- this section can be add for memories, system prompt to build base for every character. -->
 				<p class="text-sm text-muted-foreground">
 					Storage controls will be added here.
 				</p>

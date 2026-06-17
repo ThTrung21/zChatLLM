@@ -82,3 +82,35 @@
 		@apply cursor-pointer;
 	}
 }
+/* === scroll UI === */
+/* Firefox */
+textarea {
+	scrollbar-width: thin;
+	scrollbar-color: hsl(var(--background)) transparent;
+}
+
+/* Chromium */
+textarea::-webkit-scrollbar {
+	width: 6px;
+}
+
+textarea::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+textarea::-webkit-scrollbar-track:hover {
+	background: transparent;
+}
+
+textarea::-webkit-scrollbar-thumb {
+	background: hsl(var(--background));
+	border-radius: 9999px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+	background: hsl(var(--background));
+}
+
+textarea::-webkit-scrollbar-corner {
+	background: transparent;
+}
