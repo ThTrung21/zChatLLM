@@ -1,0 +1,68 @@
+import type {
+	ApiCharacter,
+	ApiConversation,
+	ChatTurn,
+	ConversationDetail,
+} from "@/types/character";
+
+const apiBaseUrl = (
+	import.meta.env.VITE_API_URL ?? "/api/v1"
+).replace(/\/$/, "");
+
+async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
+	const headers = new Headers(init?.headers);
+	if (!headers.has("Content-Type")) {
+		headers.set("Content-Type", "application/json");
+	}
+
+	const response = await fetch(`${apiBaseUrl}${path}`, {
+		...init,
+		headers,
+	});
+
+	if (!response.ok) {
+		let message = `Request failed (${response.status})`;
+		try {
+			const body = (await response.json()) as { detail?: string };
+			if (typeof body.detail === "string") message = body.detail;
+		} catch {
+			// Keep the HTTP status fallback when the response is not JSON.
+		}
+		throw new Error(message);
+	}
+
+	return (await response.json()) as T;
+}
+
+export function fetchCharacters(): Promise<ApiCharacter[]> {
+	return apiRequest<ApiCharacter[]>("/characters");
+}
+
+export function fetchConversations(
+	characterId?: string,
+): Promise<ApiConversation[]> {
+	const query = new URLSearchParams({ limit: "100" });
+	if (characterId) query.set("character_id", characterId);
+	return apiRequest<ApiConversation[]>(`/conversations?${query.toString()}`);
+}
+
+export function fetchConversation(
+	conversationId: string,
+): Promise<ConversationDetail> {
+	return apiRequest<ConversationDetail>(
+		`/conversations/${encodeURIComponent(conversationId)}`,
+	);
+}
+
+export function sendChatMessage(
+	conversationId: string,
+	content: string,
+): Promise<ChatTurn> {
+	return apiRequest<ChatTurn>(
+		`/conversations/${encodeURIComponent(conversationId)}/messages`,
+		{
+			method: "POST",
+			body: JSON.stringify({ content }),
+		},
+	);
+}

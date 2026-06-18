@@ -26,11 +26,13 @@ const props = withDefaults(
 		replyCount?: number;
 		replyIndex?: number;
 		isLatestNode?: boolean;
+		showActions?: boolean;
 	}>(),
 	{
 		replyCount: 1,
 		replyIndex: 0,
 		isLatestNode: true,
+		showActions: true,
 	},
 );
 const replyLimit = 30;
@@ -63,7 +65,7 @@ const emit = defineEmits<{
 			</ChatBubble>
 
 			<div
-				v-if="role === 'assistant'"
+				v-if="role === 'assistant' && props.showActions"
 				class="mt-2 flex h-8 items-center gap-1 text-muted-foreground"
 			>
 				<Button

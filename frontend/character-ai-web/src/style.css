@@ -21,10 +21,11 @@
 	--border: oklch(0.922 0 0);
 	--input: oklch(0.922 0 0);
 	--ring: oklch(0.708 0 0);
-	--bot-reply: #424549;
+	--bot-reply: oklch(0.8822 0 0);
 }
 
 .dark {
+	--bot-reply: oklch(0.3891 0.0078 255.54);
 	--background: #282b30;
 	--foreground: oklch(0.985 0 0);
 	--card: #1e2124;

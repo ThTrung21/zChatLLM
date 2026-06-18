@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { Coffee } from "@lucide/vue";
+import { onMounted } from "vue";
 
 import MobileCharacterCard from "@/components/character/MobileCharacterCard.vue";
-import { characters } from "@/data/characters";
+import { useCharacters } from "@/stores/characters";
+
+const { characters, loadDatabaseCharacters } = useCharacters();
+
+onMounted(loadDatabaseCharacters);
 </script>
 
 <template>

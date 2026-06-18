@@ -3,6 +3,7 @@ import type { Character } from "@/types/character";
 export const characters: Character[] = [
 	{
 		id: "elara",
+		source: "stock",
 		name: "Elara",
 		image: "/characters/elara.svg",
 		description:
@@ -15,6 +16,7 @@ export const characters: Character[] = [
 	},
 	{
 		id: "kael",
+		source: "stock",
 		name: "Kael",
 		image: "/characters/kael.svg",
 		recentConversations: [
@@ -24,6 +26,7 @@ export const characters: Character[] = [
 	},
 	{
 		id: "mira",
+		source: "stock",
 		name: "Mira",
 		image: "/characters/mira.svg",
 		recentConversations: [{ id: "first-contact", title: "First contact" }],

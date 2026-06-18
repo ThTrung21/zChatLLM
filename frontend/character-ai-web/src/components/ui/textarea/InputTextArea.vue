@@ -9,6 +9,7 @@ const model = defineModel<string>({ default: "" });
 
 defineProps<{
 	placeholder?: string;
+	disabled?: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -63,6 +64,7 @@ watch(model, async () => {
 				v-model="model"
 				rows="1"
 				placeholder="Type a message..."
+				:disabled="disabled"
 				:class="[
 					'w-full resize-none rounded-xl border bg-muted px-4 py-2 leading-5 min-h-11',
 					isOverflowing ? 'overflow-y-auto' : 'overflow-y-hidden',
@@ -70,7 +72,10 @@ watch(model, async () => {
 				@keydown="handleKeydown"
 			/>
 			<button
+				type="button"
+				:disabled="disabled || !model.trim()"
 				class="absolute right-3 bottom-3 flex h-7 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground hover:bg-primary"
+				@click="sendMessage"
 			>
 				<SendHorizonal class="size-4 stroke-2" />
 			</button>

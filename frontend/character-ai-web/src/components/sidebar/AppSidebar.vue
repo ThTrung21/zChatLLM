@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import { Coffee } from "@lucide/vue";
+import { onMounted } from "vue";
 
 import CharacterSection from "@/components/sidebar/CharacterSection.vue";
 import SettingsButton from "@/components/sidebar/SettingsButton.vue";
 import ThemeToggle from "@/components/sidebar/ThemeToggle.vue";
-import { characters } from "@/data/characters";
+import { useCharacters } from "@/stores/characters";
+
+const { characters, databaseError, loadDatabaseCharacters } = useCharacters();
+
+onMounted(loadDatabaseCharacters);
 </script>
 
 <template>
@@ -26,6 +31,20 @@ import { characters } from "@/data/characters";
 		</header>
 
 		<div class="min-h-0 flex-1 overflow-y-auto px-3 py-4">
+			<div
+				v-if="databaseError"
+				class="mb-3 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive"
+			>
+				<p>{{ databaseError }}</p>
+				<button
+					type="button"
+					class="mt-2 font-semibold underline"
+					@click="loadDatabaseCharacters(true)"
+				>
+					Retry backend
+				</button>
+			</div>
+
 			<p
 				class="mb-3 px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
 			>
