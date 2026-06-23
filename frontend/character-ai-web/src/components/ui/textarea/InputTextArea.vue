@@ -57,8 +57,8 @@ watch(model, async () => {
 </script>
 
 <template>
-	<div class="px-4 md:px-14 py-4">
-		<div class="relative">
+	<!-- <div class="px-4 md:px-14 py-4">
+		<div class="flex items-end gap-2">
 			<textarea
 				ref="textareaRef"
 				v-model="model"
@@ -66,7 +66,7 @@ watch(model, async () => {
 				placeholder="Type a message..."
 				:disabled="disabled"
 				:class="[
-					'w-full resize-none rounded-xl border bg-muted px-4 py-2 leading-5 min-h-11',
+					'min-h-11 flex-1 resize-none rounded-xl border bg-muted px-4 py-2 leading-5',
 					isOverflowing ? 'overflow-y-auto' : 'overflow-y-hidden',
 				]"
 				@keydown="handleKeydown"
@@ -74,7 +74,32 @@ watch(model, async () => {
 			<button
 				type="button"
 				:disabled="disabled || !model.trim()"
-				class="absolute right-3 bottom-3 flex h-7 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground hover:bg-primary"
+				class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground hover:bg-primary"
+				@click="sendMessage"
+			>
+				<SendHorizonal class="size-4 stroke-2" />
+			</button>
+		</div>
+	</div> -->
+	<div class="px-4 py-3 md:px-14">
+		<div class="flex items-end gap-2 rounded-2xl border bg-muted px-3 py-2">
+			<textarea
+				ref="textareaRef"
+				v-model="model"
+				rows="1"
+				placeholder="Type a message..."
+				:disabled="disabled"
+				:class="[
+					'flex-1 resize-none bg-transparent py-1.5 outline-none',
+					isOverflowing ? 'overflow-y-auto' : 'overflow-y-hidden',
+				]"
+				@keydown="handleKeydown"
+			/>
+
+			<button
+				type="button"
+				:disabled="disabled || !model.trim()"
+				class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"
 				@click="sendMessage"
 			>
 				<SendHorizonal class="size-4 stroke-2" />

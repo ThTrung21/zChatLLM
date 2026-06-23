@@ -23,3 +23,6 @@ Interactive API documentation is available at `/docs`. The main resources are:
 - `/api/v1/conversations/{id}/messages`
 - `/api/v1/conversations/{id}/messages/regenerate`
 - `/health` and `/health/ready`
+
+Most endpoints are using id to identify the object's id.
+TODO: Allow the user to use a character name instead?

@@ -28,4 +28,16 @@ def build_character_prompt(character: Character) -> str:
     if character.advanced_prompt and character.advanced_prompt.strip():
         sections.append(f"## Additional character instructions\n{character.advanced_prompt.strip()}")
 
+    # Keep global output rules last so character-specific instructions cannot override them.
+    sections.append(
+        "## Required reply format\n"
+        "Follow these rules for every reply:\n"
+        "- Keep the entire reply between 20 and 25 words.\n"
+        "- Keep actions and expressions short and concise.\n"
+        "- Wrap every action and expression in asterisks, for example: *She smiles and looks away.*\n"
+        "- Never put actions or expressions in parentheses. Write *She smiles.* instead of (She smiles).\n"
+        "- Write spoken dialogue as plain text, without quotation marks or asterisks.\n"
+        "- Avoid excessive narration."
+    )
+
     return "\n\n".join(sections)

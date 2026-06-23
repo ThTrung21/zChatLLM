@@ -3,6 +3,7 @@ defineProps<{
 	description?: string;
 	placeholder?: string;
 	rows?: number;
+	disabled?: boolean;
 }>();
 
 const model = defineModel<string>({
@@ -20,8 +21,9 @@ const model = defineModel<string>({
 
 		<textarea
 			v-model="model"
-			:rows="5"
+			:rows="rows ?? 5"
 			:placeholder="placeholder"
+			:disabled="disabled"
 			class="w-full resize-none overflow-y-auto rounded-md border bg-muted px-3 py-2"
 		/>
 	</div>

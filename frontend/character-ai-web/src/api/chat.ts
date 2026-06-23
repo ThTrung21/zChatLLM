@@ -1,6 +1,7 @@
 import type {
 	ApiCharacter,
 	ApiConversation,
+	CharacterUpdatePayload,
 	ChatTurn,
 	ConversationDetail,
 } from "@/types/character";
@@ -36,6 +37,25 @@ async function apiRequest<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function fetchCharacters(): Promise<ApiCharacter[]> {
 	return apiRequest<ApiCharacter[]>("/characters");
+}
+
+export function fetchCharacter(characterId: string): Promise<ApiCharacter> {
+	return apiRequest<ApiCharacter>(
+		`/characters/${encodeURIComponent(characterId)}`,
+	);
+}
+
+export function updateCharacter(
+	characterId: string,
+	payload: CharacterUpdatePayload,
+): Promise<ApiCharacter> {
+	return apiRequest<ApiCharacter>(
+		`/characters/${encodeURIComponent(characterId)}`,
+		{
+			method: "PATCH",
+			body: JSON.stringify(payload),
+		},
+	);
 }
 
 export function fetchConversations(

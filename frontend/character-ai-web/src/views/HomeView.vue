@@ -22,7 +22,7 @@ onMounted(loadDatabaseCharacters);
 					<Coffee class="size-7" />
 				</span>
 				<h1 class="mt-6 text-3xl font-semibold tracking-tight">
-					Welcome to ChatLLM
+					Welcome to ChatLLM lite.
 				</h1>
 				<p class="mt-3 text-base text-muted-foreground">
 					Choose a character to start chatting.

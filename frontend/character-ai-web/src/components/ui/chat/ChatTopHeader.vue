@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Menu, ChevronLeft } from "@lucide/vue";
+import { Settings, ChevronLeft } from "@lucide/vue";
 
 import { Button } from "@/components/ui/button";
 import type { Character } from "@/types/character";
@@ -32,33 +32,29 @@ const props = defineProps<{
 			<img
 				:src="character.image"
 				:alt="`${character.name} avatar`"
-				class="size-10 rounded-lg object-cover"
+				class="size-12 rounded-lg object-cover"
 			/>
 
 			<!-- Name -->
-			<span class="min-w-0 truncate text-sm font-semibold">
+			<span class="min-w-0 truncate text-lg font-semibold">
 				{{ character.name }}
 			</span>
 
 			<!-- Menu -->
-			<Button
-				variant="ghost"
-				size="icon"
-				class="justify-self-center"
-				as-child
+
+			<RouterLink
+				:to="{
+					name: 'character-settings',
+					params: {
+						characterId: character.id,
+					},
+				}"
+				:aria-label="`Open ${character.name} settings`"
 			>
-				<RouterLink
-					:to="{
-						name: 'character-settings',
-						params: {
-							characterId: character.id,
-						},
-					}"
-					:aria-label="`Open ${character.name} settings`"
-				>
-					<Menu class="size-5" />
-				</RouterLink>
-			</Button>
+				<Button variant="ghost" size="icon" class="justify-self-center">
+					<Settings class="size-6!"
+				/></Button>
+			</RouterLink>
 		</div>
 	</div>
 </template>

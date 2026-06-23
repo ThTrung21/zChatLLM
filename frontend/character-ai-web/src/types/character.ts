@@ -45,6 +45,18 @@ export interface ApiCharacter {
 	updated_at: string;
 }
 
+export interface CharacterUpdatePayload {
+	name: string;
+	description: string | null;
+	image_url: string | null;
+	persona: string;
+	scenario: string | null;
+	speaking_style: string | null;
+	example_dialogue: string | null;
+	greeting: string;
+	advanced_prompt: string | null;
+}
+
 export interface ApiConversation extends Conversation {
 	character_id: string;
 	created_at: string;

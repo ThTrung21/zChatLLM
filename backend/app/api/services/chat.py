@@ -148,5 +148,7 @@ def remove_assistant_variants(db: Session, conversation_id: uuid.UUID, position:
             Message.position == position,
             Message.role == MessageRole.ASSISTANT,
         )
+        
+        
     )
     db.flush()
