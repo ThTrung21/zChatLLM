@@ -66,12 +66,34 @@ export function fetchConversations(
 	return apiRequest<ApiConversation[]>(`/conversations?${query.toString()}`);
 }
 
+export function fetchCharacterConversations(
+	characterId: string,
+): Promise<ApiConversation[]> {
+	const query = new URLSearchParams({ limit: "100" });
+	return apiRequest<ApiConversation[]>(
+		`/characters/${encodeURIComponent(characterId)}/conversations?${query.toString()}`,
+	);
+}
+
 export function fetchConversation(
 	conversationId: string,
 ): Promise<ConversationDetail> {
 	return apiRequest<ConversationDetail>(
 		`/conversations/${encodeURIComponent(conversationId)}`,
 	);
+}
+
+export function createConversation(
+	characterId: string,
+	title = "New conversation",
+): Promise<ApiConversation> {
+	return apiRequest<ApiConversation>("/conversations", {
+		method: "POST",
+		body: JSON.stringify({
+			character_id: characterId,
+			title,
+		}),
+	});
 }
 
 export function sendChatMessage(

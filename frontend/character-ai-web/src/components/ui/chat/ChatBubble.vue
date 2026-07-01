@@ -1,9 +1,15 @@
 <script setup lang="ts">
+import { computed } from "vue";
+
+import { formatChatText } from "@/lib/chat-format";
+
 interface Props {
 	role: "user" | "assistant";
+	content: string;
 }
 
-defineProps<Props>();
+const props = defineProps<Props>();
+const formattedContent = computed(() => formatChatText(props.content));
 </script>
 
 <template>
@@ -14,7 +20,7 @@ defineProps<Props>();
 				? 'bg-primary text-primary-foreground'
 				: 'bg-(--bot-reply)',
 		]"
+		v-html="formattedContent"
 	>
-		<slot />
 	</div>
 </template>

@@ -60,10 +60,11 @@ def create_conversation(db: Session, data: ConversationCreate) -> Conversation:
     conversation = Conversation(**data.model_dump())
     db.add(conversation)
     db.flush()
+    greeting_content = (conversation.character.greeting or "").strip() or "Hello"
     greeting = Message(
         conversation_id=conversation.id,
         role=MessageRole.ASSISTANT,
-        content=conversation.character.greeting,
+        content=greeting_content,
         position=0,
     )
     db.add(greeting)

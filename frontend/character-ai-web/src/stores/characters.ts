@@ -33,22 +33,31 @@ async function loadDatabaseCharacters(force = false): Promise<void> {
 			);
 
 			const conversations = await fetchConversations();
-			const conversationsByCharacter = new Map<string, Character["recentConversations"]>();
+			const conversationsByCharacter = new Map<
+				string,
+				Character["recentConversations"]
+			>();
 			for (const conversation of conversations) {
-				const recent = conversationsByCharacter.get(conversation.character_id) ?? [];
+				const recent =
+					conversationsByCharacter.get(conversation.character_id) ??
+					[];
 				recent.push({ id: conversation.id, title: conversation.title });
 				conversationsByCharacter.set(conversation.character_id, recent);
 			}
-			databaseCharacters.value = databaseCharacters.value.map((character) => ({
-				...character,
-				recentConversations:
-					conversationsByCharacter.get(character.id) ?? [],
-			}));
+			databaseCharacters.value = databaseCharacters.value.map(
+				(character) => ({
+					...character,
+					recentConversations:
+						conversationsByCharacter.get(character.id) ?? [],
+				}),
+			);
 			databaseError.value = null;
 			hasLoaded = true;
 		} catch (error) {
 			databaseError.value =
-				error instanceof Error ? error.message : "Could not load characters";
+				error instanceof Error
+					? error.message
+					: "Could not load characters";
 		} finally {
 			loadPromise = null;
 		}

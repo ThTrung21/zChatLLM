@@ -13,6 +13,11 @@ class OllamaService:
         self._model = settings.ollama_model
         self._timeout = settings.ollama_timeout_seconds
 
+    def _client(self, timeout: float) -> httpx.AsyncClient:
+        # Ollama is expected to be a local service, so ignore proxy/SSL env
+        # overrides that can break localhost calls when misconfigured.
+        return httpx.AsyncClient(timeout=timeout, trust_env=False)
+
     async def chat(self, messages: list[dict[str, str]]) -> str:
         payload = {
             "model": self._model,
@@ -21,7 +26,7 @@ class OllamaService:
             "think": False,
         }
         try:
-            async with httpx.AsyncClient(timeout=self._timeout) as client:
+            async with self._client(self._timeout) as client:
                 response = await client.post(f"{self._base_url}/api/chat", json=payload)
                 response.raise_for_status()
         except httpx.HTTPError as exc:
@@ -38,7 +43,7 @@ class OllamaService:
 
     async def healthcheck(self) -> bool:
         try:
-            async with httpx.AsyncClient(timeout=3.0) as client:
+            async with self._client(3.0) as client:
                 response = await client.get(f"{self._base_url}/api/tags")
                 return response.is_success
         except httpx.HTTPError:

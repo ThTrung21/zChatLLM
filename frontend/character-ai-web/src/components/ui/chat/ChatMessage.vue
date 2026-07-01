@@ -60,9 +60,7 @@ const emit = defineEmits<{
 				role === 'user' ? 'items-end' : 'items-start',
 			]"
 		>
-			<ChatBubble :role="role">
-				{{ content }}
-			</ChatBubble>
+			<ChatBubble :role="role" :content="content" />
 
 			<div
 				v-if="role === 'assistant' && props.showActions"

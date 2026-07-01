@@ -13,7 +13,11 @@ const route = useRoute();
 const { getCharacter, loadDatabaseCharacters } = useCharacters();
 
 const characterId = computed(() => String(route.params.characterId));
-const conversationId = computed(() => String(route.params.conversationId));
+const conversationId = computed(() =>
+	typeof route.params.conversationId === "string"
+		? route.params.conversationId
+		: null,
+);
 const character = computed(() => getCharacter(characterId.value));
 const isDatabaseCharacter = computed(
 	() => character.value?.source === "database",
@@ -79,16 +83,24 @@ async function loadConversation() {
 		await scrollToLatestMessage();
 		return;
 	}
+	if (!conversationId.value) {
+		loading.value = false;
+		return;
+	}
 
 	try {
 		const conversation = await fetchConversation(conversationId.value);
 		if (conversation.character_id !== characterId.value) {
-			throw new Error("This conversation does not belong to the character");
+			throw new Error(
+				"This conversation does not belong to the character",
+			);
 		}
 		messages.value = selectLinearMessages(conversation.messages);
 	} catch (error) {
 		errorMessage.value =
-			error instanceof Error ? error.message : "Could not load conversation";
+			error instanceof Error
+				? error.message
+				: "Could not load conversation";
 	} finally {
 		loading.value = false;
 		await scrollToLatestMessage();
@@ -97,12 +109,19 @@ async function loadConversation() {
 
 async function handleSend() {
 	const content = draft.value.trim();
-	if (!content || sending.value || !isDatabaseCharacter.value) return;
+	if (
+		!content ||
+		sending.value ||
+		!isDatabaseCharacter.value ||
+		!conversationId.value
+	)
+		return;
+	const activeConversationId = conversationId.value;
 
 	const pendingId = `pending-${Date.now()}`;
 	messages.value.push({
 		id: pendingId,
-		conversation_id: conversationId.value,
+		conversation_id: activeConversationId,
 		role: "user",
 		content,
 		position: messages.value.length,
@@ -115,14 +134,16 @@ async function handleSend() {
 	await scrollToLatestMessage();
 
 	try {
-		const turn = await sendChatMessage(conversationId.value, content);
+		const turn = await sendChatMessage(activeConversationId, content);
 		const pendingIndex = messages.value.findIndex(
 			(message) => message.id === pendingId,
 		);
 		if (pendingIndex >= 0) messages.value[pendingIndex] = turn.user_message;
 		messages.value.push(turn.assistant_message);
 	} catch (error) {
-		messages.value = messages.value.filter((message) => message.id !== pendingId);
+		messages.value = messages.value.filter(
+			(message) => message.id !== pendingId,
+		);
 		draft.value = content;
 		errorMessage.value =
 			error instanceof Error ? error.message : "Could not send message";
@@ -132,11 +153,9 @@ async function handleSend() {
 	}
 }
 
-watch(
-	() => [characterId.value, conversationId.value],
-	loadConversation,
-	{ immediate: true },
-);
+watch(() => [characterId.value, conversationId.value], loadConversation, {
+	immediate: true,
+});
 </script>
 
 <template>
@@ -145,8 +164,13 @@ watch(
 
 		<section class="flex min-h-0 flex-1 flex-col">
 			<div ref="messageScroller" class="min-h-0 flex-1 overflow-y-auto">
-				<div class="mx-4 flex min-h-full flex-col justify-end py-6 md:mx-8">
-					<p v-if="loading" class="text-center text-sm text-muted-foreground">
+				<div
+					class="mx-4 flex min-h-full flex-col justify-end py-6 md:mx-8"
+				>
+					<p
+						v-if="loading"
+						class="text-center text-sm text-muted-foreground"
+					>
 						Loading conversation...
 					</p>
 
@@ -154,7 +178,9 @@ watch(
 						<ChatMessage
 							v-for="message in messages"
 							:key="message.id"
-							:role="message.role === 'user' ? 'user' : 'assistant'"
+							:role="
+								message.role === 'user' ? 'user' : 'assistant'
+							"
 							:content="message.content"
 							:avatar="
 								message.role === 'user'

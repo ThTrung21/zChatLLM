@@ -5,7 +5,12 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy.orm import Session
 
 import app.api.services.chat as chat
-from app.api.schemas.chat import CharacterCreate, CharacterRead, CharacterUpdate
+from app.api.schemas.chat import (
+    CharacterCreate,
+    CharacterRead,
+    CharacterUpdate,
+    ConversationRead,
+)
 from app.core.database import get_db
 
 router = APIRouter(prefix="/characters", tags=["characters"])
@@ -36,6 +41,17 @@ def create_character(payload: CharacterCreate, db: DbSession):
 @router.get("/{character_id}", response_model=CharacterRead)
 def get_character(character_id: uuid.UUID, db: DbSession):
     return require_character(db, character_id)
+
+
+@router.get("/{character_id}/conversations", response_model=list[ConversationRead])
+def list_character_conversations(
+    character_id: uuid.UUID,
+    db: DbSession,
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
+):
+    character = require_character(db, character_id)
+    return chat.list_conversations(db, character.id, offset, limit)
 
 
 @router.patch("/{character_id}", response_model=CharacterRead)
