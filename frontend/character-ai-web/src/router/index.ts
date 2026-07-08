@@ -6,6 +6,7 @@ import CharacterSettingsView from "@/views/CharacterSettingsView.vue";
 import HomeView from "@/views/HomeView.vue";
 import SettingsView from "@/views/SettingsView.vue";
 import ChatView from "@/views/ChatView.vue";
+import PersonaViews from "@/views/PersonaViews.vue";
 
 const router = createRouter({
 	history: createWebHistory(),
@@ -40,6 +41,22 @@ const router = createRouter({
 			path: "/settings",
 			name: "settings",
 			component: SettingsView,
+		},
+		{
+			path: "/persona",
+			name: "persona",
+			component: PersonaViews,
+		},
+		{
+			path: "/characters/:characterId/persona",
+			name: "chat-persona",
+			component: PersonaViews,
+		},
+		{
+			path: "/personas",
+			redirect: {
+				name: "persona",
+			},
 		},
 	],
 });

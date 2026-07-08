@@ -4,7 +4,12 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.api.models.chat import Character, Conversation, Message, MessageRole
-from app.api.schemas.chat import CharacterCreate, CharacterUpdate, ConversationCreate
+from app.api.schemas.chat import (
+    CharacterCreate,
+    CharacterUpdate,
+    ConversationCreate,
+    SelectedPersona,
+)
 from app.api.services.character_prompt import build_character_prompt
 
 
@@ -78,8 +83,24 @@ def delete_conversation(db: Session, conversation: Conversation) -> None:
     db.commit()
 
 
-def build_model_messages(conversation: Conversation) -> list[dict[str, str]]:
-    model_messages = [{"role": "system", "content": build_character_prompt(conversation.character)}]
+def build_model_messages(
+    conversation: Conversation,
+    selected_persona: SelectedPersona | None = None,
+) -> list[dict[str, str]]:
+    persona_payload = (
+        {
+            "name": selected_persona.name,
+            "content": selected_persona.content,
+        }
+        if selected_persona is not None
+        else None
+    )
+    model_messages = [
+        {
+            "role": "system",
+            "content": build_character_prompt(conversation.character, persona_payload),
+        }
+    ]
     selected_by_position: dict[int, Message] = {}
     for message in conversation.messages:
         current = selected_by_position.get(message.position)

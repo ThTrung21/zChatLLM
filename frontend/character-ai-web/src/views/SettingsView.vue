@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { Check, Database, MessageSquareText, Palette } from "@lucide/vue";
+import {
+	Check,
+	SquareUserRound,
+	MessageSquareText,
+	ChevronRight,
+	Palette,
+} from "@lucide/vue";
 import { ref } from "vue";
 // import { Slider } from "@/components/npx shadcn-vue@latest init/slider";
 import {
@@ -32,6 +38,7 @@ const fontSize = ref(16);
 		</header>
 
 		<div class="mt-8 overflow-hidden rounded-xl border bg-card p-4">
+			<!--MARK: Theme color Section -->
 			<section class="grid gap-6 p-5 sm:grid-cols-[1fr_1.35fr] sm:p-6">
 				<div class="flex gap-3">
 					<Palette
@@ -96,6 +103,12 @@ const fontSize = ref(16);
 								Hello, this will be how your reply look like
 								inside a chat.
 							</div>
+							<div
+								style="font-size: var(--chat-font-size)"
+								class="max-w-sm self-start rounded-2xl rounded-bl-sm bg-(--bot-reply) px-4 py-2.5 text-sm text-primary-foreground"
+							>
+								and this will be a short reply.
+							</div>
 						</div>
 					</div>
 				</div>
@@ -103,6 +116,7 @@ const fontSize = ref(16);
 
 			<div class="h-px bg-border" />
 
+			<!--MARK: Font Setting Section -->
 			<section class="grid gap-4 p-5 sm:grid-cols-[1fr_1.35fr] sm:p-6">
 				<div class="flex gap-3">
 					<MessageSquareText
@@ -119,6 +133,7 @@ const fontSize = ref(16);
 					<h3 class="font-medium text-base text-secondary-foreground">
 						Font Size
 					</h3>
+
 					<FontSizeSlider
 						v-model="fontSize"
 						class="py-4"
@@ -131,24 +146,34 @@ const fontSize = ref(16);
 			</section>
 
 			<div class="h-px bg-border" />
-
+			<!-- MARK: User's Persona Settings -->
 			<section class="grid gap-4 p-5 sm:grid-cols-[1fr_1.35fr] sm:p-6">
 				<div class="flex gap-3">
-					<Database
+					<SquareUserRound
 						class="mt-0.5 size-5 shrink-0 text-muted-foreground"
 					/>
 					<div>
-						<h2 class="text-lg font-medium">Local data</h2>
+						<h2 class="text-lg font-medium">
+							Manage your Personas
+						</h2>
 						<p class="mt-1 text-sm leading-6 text-muted-foreground">
-							Manage locally stored characters and conversations.
+							Manage your personas
 						</p>
 					</div>
 				</div>
 				<!-- this section can be add for memories, system prompt to build base for every character. -->
-				<p class="text-sm text-muted-foreground">
-					Storage controls will be added here.
-				</p>
+				<!-- <p class="text-sm text-muted-foreground"></p> -->
+				<RouterLink
+					to="/persona"
+					class="flex h-11 w-50 items-center gap-3 rounded-lg border bg-primary px-3 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground"
+				>
+					<ChevronRight class="size-4" />
+					<div class="w-px h-5 bg-primary-foreground" />
+					Persona Settings
+				</RouterLink>
 			</section>
+
+			<div class="h-px bg-border" />
 		</div>
 	</section>
 </template>

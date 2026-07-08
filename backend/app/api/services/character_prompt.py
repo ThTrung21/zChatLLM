@@ -1,11 +1,24 @@
 from app.api.models.chat import Character
 
 
-def build_character_prompt(character: Character) -> str:
+def build_character_prompt(
+    character: Character,
+    selected_persona: dict[str, str] | None = None,
+) -> str:
     sections = [
         f"You are {character.name}. Remain in character throughout the conversation.",
         f"## Persona\n{character.persona.strip()}",
     ]
+
+    if selected_persona:
+        persona_name = selected_persona.get("name", "").strip()
+        persona_content = selected_persona.get("content", "").strip()
+        if persona_name and persona_content:
+            sections.append(
+                "## User persona\n"
+                f"The user is roleplaying as {persona_name}.\n"
+                f"{persona_content}"
+            )
 
     optional_sections = (
         ("Scenario", character.scenario),

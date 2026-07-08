@@ -5,6 +5,7 @@ import {
 	ScrollText,
 	CirclePlus,
 	CircleUserRound,
+	SquareUserRound,
 } from "@lucide/vue";
 
 import { createConversation } from "@/api/chat";
@@ -99,19 +100,6 @@ async function handleCreateNewChat() {
 
 			<!-- Menu -->
 
-			<!-- <RouterLink
-				:to="{
-					name: 'character-settings',
-					params: {
-						characterId: character.id,
-					},
-				}"
-				:aria-label="`Open ${character.name} settings`"
-			>
-				<Button variant="ghost" size="icon" class="justify-self-center">
-					<Settings class="size-6!"
-				/></Button>
-			</RouterLink> -->
 			<DropdownMenuRoot>
 				<DropdownMenuTrigger as-child>
 					<Button
@@ -182,6 +170,26 @@ async function handleCreateNewChat() {
 
 								<div class="flex-1">Create new chat</div>
 							</div>
+						</DropdownMenuItem>
+						<DropdownMenuItem
+							as-child
+							class="cursor-pointer rounded-md outline-none hover:bg-input focus:bg-input"
+						>
+							<RouterLink
+								:to="{
+									name: 'chat-persona',
+									params: {
+										characterId: character.id,
+									},
+								}"
+								class="flex items-center gap-3 px-2 py-1.5"
+							>
+								<div class="flex w-5 justify-center">
+									<SquareUserRound class="size-4" />
+								</div>
+
+								<div class="flex-1">Persona Settings</div>
+							</RouterLink>
 						</DropdownMenuItem>
 					</DropdownMenuContent>
 				</DropdownMenuPortal>

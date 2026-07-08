@@ -2,6 +2,7 @@ import { computed, ref } from "vue";
 
 import { fetchCharacters, fetchConversations } from "@/api/chat";
 import { characters as stockCharacters } from "@/data/characters";
+import { initializeCharacterPersonaSelections } from "@/lib/personas";
 import type { Character } from "@/types/character";
 
 const databaseCharacters = ref<Character[]>([]);
@@ -50,6 +51,12 @@ async function loadDatabaseCharacters(force = false): Promise<void> {
 					recentConversations:
 						conversationsByCharacter.get(character.id) ?? [],
 				}),
+			);
+			initializeCharacterPersonaSelections(
+				[
+					...databaseCharacters.value.map((character) => character.id),
+					...stockCharacters.map((character) => character.id),
+				],
 			);
 			databaseError.value = null;
 			hasLoaded = true;

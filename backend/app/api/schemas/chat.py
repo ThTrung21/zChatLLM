@@ -77,8 +77,16 @@ class ConversationRead(ORMModel):
     updated_at: datetime
 
 
+class SelectedPersona(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    name: str = Field(min_length=1, max_length=80)
+    content: str = Field(min_length=1, max_length=4_000)
+
+
 class MessageCreate(BaseModel):
     content: str = Field(min_length=1, max_length=100_000)
+    selected_persona: SelectedPersona | None = None
 
 
 class MessageRead(ORMModel):

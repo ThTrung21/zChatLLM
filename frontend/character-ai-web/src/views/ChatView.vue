@@ -6,6 +6,7 @@ import { fetchConversation, sendChatMessage } from "@/api/chat";
 import ChatTopHeader from "@/components/ui/chat/ChatTopHeader.vue";
 import ChatMessage from "@/components/ui/chat/ChatMessage.vue";
 import InputTextArea from "@/components/ui/textarea/InputTextArea.vue";
+import { getSelectedPersonaForCharacter } from "@/lib/personas";
 import { useCharacters } from "@/stores/characters";
 import type { ChatMessageData } from "@/types/character";
 
@@ -134,7 +135,17 @@ async function handleSend() {
 	await scrollToLatestMessage();
 
 	try {
-		const turn = await sendChatMessage(activeConversationId, content);
+		const selectedPersona = getSelectedPersonaForCharacter(characterId.value);
+		const turn = await sendChatMessage(
+			activeConversationId,
+			content,
+			selectedPersona
+				? {
+						name: selectedPersona.name,
+						content: selectedPersona.content,
+					}
+				: null,
+		);
 		const pendingIndex = messages.value.findIndex(
 			(message) => message.id === pendingId,
 		);

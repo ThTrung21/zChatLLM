@@ -4,6 +4,7 @@ import type {
 	CharacterUpdatePayload,
 	ChatTurn,
 	ConversationDetail,
+	SelectedPersonaPayload,
 } from "@/types/character";
 
 const apiBaseUrl = (
@@ -99,12 +100,21 @@ export function createConversation(
 export function sendChatMessage(
 	conversationId: string,
 	content: string,
+	selectedPersona?: SelectedPersonaPayload | null,
 ): Promise<ChatTurn> {
 	return apiRequest<ChatTurn>(
 		`/conversations/${encodeURIComponent(conversationId)}/messages`,
 		{
 			method: "POST",
-			body: JSON.stringify({ content }),
+			body: JSON.stringify({
+				content,
+				selected_persona: selectedPersona
+					? {
+							name: selectedPersona.name,
+							content: selectedPersona.content,
+						}
+					: null,
+			}),
 		},
 	);
 }

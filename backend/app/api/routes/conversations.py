@@ -75,7 +75,7 @@ async def send_message(conversation_id: uuid.UUID, payload: MessageCreate, db: D
 
     # Add the pending message to the in-memory history before requesting a reply.
     conversation.messages.append(user_message)
-    model_messages = chat.build_model_messages(conversation)
+    model_messages = chat.build_model_messages(conversation, payload.selected_persona)
     try:
         response_content = await ollama_service.chat(model_messages)
     except OllamaError as exc:

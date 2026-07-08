@@ -67,3 +67,8 @@ export interface ChatTurn {
 	user_message: ChatMessageData;
 	assistant_message: ChatMessageData;
 }
+
+export interface SelectedPersonaPayload {
+	name: string;
+	content: string;
+}
